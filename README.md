@@ -53,8 +53,15 @@ $VADRSCRIPTSDIR/miniscripts/fasta-trim-terminal-ambigs.pl --minlen 50 --maxlen 1
    incompatible with `-p`.***
 
 ```
-v-annotate.pl --split --cpu 4 -s --glsearch -r --alt_pass dupregin,discontn,indfstrn,indfstrp --alt_mnf_yes insertnp --r_lowsimok --nmiscftrthr 10 -f --keep --mkey <NC_001806.vadr for hsv1 or NC_001798.vadr for hsv2> --mdir <hsv-model-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
+v-annotate.pl --split --cpu 4 -s --glsearch -r --alt_pass dupregin,discontn,indfstrn,indfstrp --alt_mnf_yes insertnp --r_lowsimok --nmiscftrthr 10 -f --keep --mkey <hsv1 or hsv2> --mdir <hsv-models-dir-path> <fasta-file-to-annotate> <output-directory-to-create>
 ```
+
+   The model key (`--mkey`) is `hsv1` for HSV-1 and `hsv2` for HSV-2, matching the
+   model library file names (`hsv1.minfo`, `hsv1.fa`, `hsv1.hmm`, ...). In releases up
+   to v1.01 these files were named after the RefSeq accession (`NC_001806.vadr.*` and
+   `NC_001798.vadr.*`), so if you used `--mkey NC_001806.vadr` or `--mkey NC_001798.vadr`,
+   use `--mkey hsv1` or `--mkey hsv2` instead. The same keys work as library keys in a
+   `v-scan.pl` model library config file.
 
 5. After running the `v-annotate.pl` command in step 4, there will be a number of files
    generated in the `<output-directory-to-create>`. Among these files, there are 5-column
